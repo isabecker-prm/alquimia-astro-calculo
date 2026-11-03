@@ -1,0 +1,9 @@
+[build]
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."astro-calculo"]
+  external_node_modules = ["sweph"]
+  included_files = ["netlify/ephe/*.se1"]

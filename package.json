@@ -1,0 +1,9 @@
+{
+  "name": "alquimia-astro-calculo",
+  "private": true,
+  "description": "Calculador do mapa natal da Área do Cliente da Alquimia das Virtudes (Swiss Ephemeris). Código aberto sob AGPL-3.0-or-later.",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "sweph": "2.10.3-8"
+  }
+}
