@@ -11,7 +11,7 @@ Este repositório é o código-fonte do cálculo do mapa natal usado na Área do
 - Sol, Lua, Mercúrio, Vênus, Marte, Júpiter, Saturno, Urano, Netuno e Plutão.
 - Nodo Norte verdadeiro e Lilith média.
 - Quíron e os asteroides Ceres, Palas, Juno e Vesta.
-- Casas Placidus (Porfírio acima do círculo polar), Ascendente e Meio do Céu.
+- Casas topocêntricas, Polich-Page (Porfírio acima de 66° de latitude), Ascendente e Meio do Céu.
 - Parte da Fortuna diurna e noturna.
 - Para a esfera 3D: latitude eclíptica de cada ponto, obliquidade da eclíptica e tempo sideral local.
 

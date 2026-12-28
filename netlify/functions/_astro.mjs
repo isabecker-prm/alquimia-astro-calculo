@@ -8,7 +8,10 @@
 //   público próprio, e o site passa a chamar esse serviço pela rede.
 //
 // Parâmetros (decididos pela Isa em 03/11/2026):
-//   zodíaco tropical · casas Placidus · Nodo verdadeiro · Lilith média ·
+//   astrologia ocidental, pelas tabelas originais, como ensina o prof. Danilo
+//   (no programa isso se chama "tropical"; nunca sideral nem védico) ·
+//   casas topocêntricas, o sistema que o prof. Danilo usa (27/12/2026; antes
+//   eram Placidus) · Nodo verdadeiro · Lilith média ·
 //   Parte da Fortuna diurna/noturna · Quíron + Ceres, Palas, Juno e Vesta.
 //
 // Arquivos de efemérides em netlify/ephe/ (cobrem 1800–2400):
@@ -124,12 +127,13 @@ export const calcular = (e) => {
 
   let casas = null, sistema = null, armc = null;
   if (!semHora) {
-    sistema = 'Placidus';
-    let hs = sweph.houses(jdUt, lat, lon, 'P');
-    if (hs.flag !== C.OK || !hs.data || !hs.data.houses) {
-      // Placidus não existe acima do círculo polar: Porfírio
-      hs = sweph.houses(jdUt, lat, lon, 'O'); sistema = 'Porfírio (Placidus não funciona nesta latitude)';
-      avisos.push('Placidus não funciona acima do círculo polar: casas por Porfírio.');
+    // 'T' = topocêntrico (Polich-Page), refinamento do Placidus feito no século 20
+    sistema = 'topocêntricas';
+    let hs = Math.abs(lat) < 66 ? sweph.houses(jdUt, lat, lon, 'T') : null;
+    if (!hs || hs.flag !== C.OK || !hs.data || !hs.data.houses) {
+      // perto dos polos as casas se deformam demais: Porfírio
+      hs = sweph.houses(jdUt, lat, lon, 'O'); sistema = 'Porfírio (o topocêntrico não funciona bem nesta latitude)';
+      avisos.push('Nascimento perto do polo: casas por Porfírio.');
     }
     casas = hs.data.houses.slice(0, 12).map(r4);
     pontos.asc = { lon: r4(hs.data.points[0]) };
